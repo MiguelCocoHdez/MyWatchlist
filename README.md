@@ -15,7 +15,7 @@ A React Native financial instruments tracker built with Expo, TypeScript, and Zu
 
 ```bash
 # Clone the repository
-git clone <your-repo-url>
+git clone https://github.com/MiguelCocoHdez/MyWatchlist
 cd myWatchlist
 
 # Install dependencies
@@ -71,12 +71,9 @@ src/
 ```
 
 ### State Management
-Two separate Zustand stores following the single responsibility principle:
+Used Zustand Storage for state managment:
 
 - **`useInstrumentsStore`** — manages instruments, watchlist, favorites, real-time simulation, and sorting. Persists `instruments` and `watchlist` via AsyncStorage using Zustand's `persist` middleware.
-- **`useThemeStore`** — manages dark/light mode preference, also persisted via AsyncStorage.
-
-Separating stores by responsibility makes them easier to maintain, test, and reason about independently.
 
 ### Real-time Price Simulation
 Prices update every 5 seconds using `setInterval`. The interval reference is stored in a module-level variable (outside the store) since intervals are not serializable and cannot be stored in Zustand state or AsyncStorage. A guard clause prevents duplicate intervals if `startSimulation` is called more than once.
@@ -97,7 +94,6 @@ Only `instruments` and `watchlist` are persisted using Zustand's `partialize` op
 - **Price history resets on app restart** — Since `priceHistory` is initialized from mock data, the chart starts fresh on every app launch.
 - **No error handling for AsyncStorage failures** — If AsyncStorage fails to read or write, the app falls back silently without notifying the user.
 - **Interval precision** — `setInterval` is not guaranteed to fire exactly every 5 seconds on all devices, especially when the app is in the background.
-- **Dark mode not fully implemented** — The store and color architecture (`useThemeStore`, `useColors` hook, `colors.ts`) were designed but not fully wired up to all components due to time constraints.
 
 ---
 
